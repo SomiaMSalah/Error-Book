@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit {{ title }}</title>
+    <link rel="stylesheet" href="{% static 'journal/style.css' %}">
+</head>
+<body>
+    <h1>Edit {{ title }}</h1>
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <form action="{% url 'journal:edit' title %}" method="post">
+        {% csrf_token %}
+        <textarea name="content" rows="12" cols="60">{{ content }}</textarea>
+        <button type="submit">Save Changes</button>
+    </form>
+    <div class="actions">
+     <a class="btn btn-entry" href="{% url 'journal:entry' title %}">Cancel</a>
+     <a class="btn btn-index" href="{% url 'journal:index' %}">Back to Home</a> 
+    </div>
+    
+</body>
+</html>

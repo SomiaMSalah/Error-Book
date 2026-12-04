@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'journal/style.css' %}">
+    <title>New Error</title>
+</head>
+<body>
+    <h1>Add a new error</h1>
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <form action ="{% url 'journal:new' %}"method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Title" value="{{ title }}" >
+        <textarea name="content" rows="12" cols="60" placeholder="Write in Markdown">{{ content }}</textarea>
+        <button type="submit">Save</button>
+    </form>
+    <div class="actions">
+    <a class="btn btn-index" href="{% url 'journal:index' %}">Back to Home</a> 
+    </div>
+
+</body>
+</html>
